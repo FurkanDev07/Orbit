@@ -1,0 +1,70 @@
+﻿Orbit 1.1.0  •  Windows x64  |  Derleme notları
+
+Kullanmak için derleme gerekmez. Hazır sürüm: ..\releases\v1.1.0\
+Orbit-v1.1.0-Windows-x64.zip
+
+KAYNAKTAN TEK EXE
+PowerShell’i bu belgenin bulunduğu Kaynak klasöründe açın. Kilit dosyaları
+Release / win-x64 ve .NET SDK 10.0.405 ile sınandı. İlk derlemede NuGet
+bağımlılıkları için internet gerekir.
+https://dotnet.microsoft.com/download/dotnet/10.0
+
+  dotnet publish .\Orbit\Orbit.csproj -c Release -p:RuntimeIdentifier=win-x64 --self-contained true -p:RestoreLockedMode=true -o .\Yayin
+
+Çıktı: Yayin\Orbit.exe. Bu komut .NET’i dahil eder. Ortak .NET hedefi için
+--self-contained false ve -p:EnableCompressionInSingleFile=false kullanın.
+SDK yükseltirseniz bağımlılık değişikliklerini ve packages.lock.json dosyasını
+ayrıca inceleyin. SDK, çalıştırma paketine dahil değildir.
+
+HAZIR YAYIN ZIP’İ VE DOĞRULAMA (isteğe bağlı)
+Proje köküne, yani Kaynak’ın bir üst klasörüne geçin. Python 3.10+ ile:
+
+  python tools/release.py --verify       Yayımlanmış ZIP ve SHA-256 denetimi
+  python tools/release.py                .NET dahil → Yayin/tam
+  python tools/release.py --shared       Ortak .NET → Yayin/ortak
+
+Betik ZIP’e EXE, README.md, BENI OKU.txt, Lisanslar ve SHA256SUMS.txt ekler.
+Yeni konum için --out, var olan çıktıyı değiştirmek için --replace kullanın.
+
+BİLEŞENLER
+.NET 10 / Windows Forms, WebView2 SDK 1.0.3650.58. Çalıştırma için ayrıca güncel
+Microsoft Edge WebView2 Evergreen Runtime gerekir. Kaynaklar çevrimdışıdır.
+Profil: %LOCALAPPDATA%\Orbit\WebView2.
+
+Proje yapısı
+• Program.cs       Başlatma ve WebView2 Runtime kontrolü.
+• ViewerForm.cs    Pencere, tam ekran, dosya kaydetme ve sistem olayları.
+• EmbeddedSite.cs  Yerel sunucu olmadan gömülü kaynakları WebView2’ye sunar.
+• ModelFiles.cs    Komut satırındaki yerel dosyaları salt okunur olarak iletir.
+• Assets\Desktop.js Windows kısayolları ve başlatma dosyalarını açma desteği.
+• Assets\index.html 3B motoru, dosya okuyucuları, arayüz, örnek ve animasyonlar.
+
+Gömülü kaynakları değiştirirseniz EXE’yi yeniden derleyin. Harici index.html
+dosyasını düzenlemek daha önce yayımlanmış EXE’yi değiştirmez.
+
+Ayarlar penceresi gömülü HTML’dedir. Masaüstü ana bilgisayarı yalnızca kendi
+sayfasının sabit komutlarını işler. ZIP, dosya ilişkilerine eklenmez. Piko’nun
+gömülü GLB dosyasında gövde ve LED vurgularının renkleri güncellendi. Modelin
+geometrisi ve dört animasyonu korunur. Model açma, sahne denetimleri, PNG,
+klavye ve Ayarlar işlemleri Chromium’da test köprüsüyle sınandı. Windows’un
+WebView2 masaüstü penceresi uçtan uca sınanmadı.
+
+VARSAYILAN UYGULAMA ENTEGRASYONU
+DefaultApps.cs her projenin kendi içindedir. QueryAsync() yalnızca geçerli dosya
+eşleşmelerini AssocQueryString ile denetler. “Windows’ta ayarla” düğmesi
+QueryAsync(configure: true) çağrısını yapar. Komut satırındaki EXE yolu ile
+%1 ayrı ayrı tırnaklıdır. Yazma yalnızca mevcut kullanıcı içindir:
+  HKCU\Software\RegisteredApplications   → Orbit
+  HKCU\Software\Orbit\Capabilities\FileAssociations
+  HKCU\Software\Classes\Orbit.File.<uzantı>
+  HKCU\Software\Classes\.<uzantı>\OpenWithProgids
+Windows 11’de uygulama sayfası, Windows 10’da genel Varsayılan uygulamalar
+sayfası istenir. Windows seçim yapar; UserChoice veya uzantıların varsayılan
+değerleri yazılmaz. Yönetici yetkisi gerekmez. Taşımadan sonra işlemi yenileyin.
+
+DOĞRULAMA SINIRLARI
+Windows x64 çıktısının PE mimarisi, uygulama sürümü, simge, manifest ve .NET
+paketi denetlendi. Gerçek Windows bilgisayarında son kullanıcı onayı içeren
+Varsayılan uygulamalar sayfası denenmedi. Windows’ta bir deneme dosyası seçin,
+ayarlardan uygulamayı listeye ekleyin, uzantıyı onaylayın ve dosyayı çift
+tıklayın. Geri almak için Windows’ta önceki programı seçin. Kod imzası yoktur.
