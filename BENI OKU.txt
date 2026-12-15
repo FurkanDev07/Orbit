@@ -1,0 +1,69 @@
+﻿Orbit 3B  •  1.1.0
+Windows 10 ve 11  |  64 bit (x64)
+
+HAZIR UYGULAMA NEREDE?
+Tam projeyi indirdiyseniz releases\v1.1.0 klasöründeki
+Orbit-v1.1.0-Windows-x64.zip dosyasını çıkarın.
+Bu metnin yanında Orbit.exe varsa doğrudan başlayabilirsiniz.
+
+BAŞLARKEN
+1. ZIP dosyasına sağ tıklayıp “Tümünü ayıkla” seçeneğini kullanın.
+2. Çıkardığınız klasörde Orbit.exe’ye çift tıklayın. README.md’deki gereksinimlere bakın.
+3. “Model aç” düğmesine basın veya dosyanızı pencereye sürükleyin.
+
+Piko örneği dört animasyonla birlikte gelir. Kendi modelinizi açtığınızda örnek
+sahneden çıkar. Modelde uygun bir animasyon varsa otomatik olarak oynar.
+
+AYARLAR VE VARSAYILAN UYGULAMA  •  Ctrl+,
+• Üst çubuktaki dişli → Ayarlar → Varsayılan uygulama → Windows’ta ayarla.
+  Alternatif: dosya adını açıp Ayarlar’ı seçin. Sahne ayarları ayrı bir paneldir.
+• .glb, .gltf, .fbx, .obj, .stl, .ply, .dae veya .vrm için Orbit’i seçin.
+  Genel ZIP arşivlerinin ilişkilendirmesi korunur; model arşivlerini “Model aç”
+  veya sürükleyip bırakma ile açabilirsiniz.
+• Bu düğme uygulamayı yalnızca mevcut kullanıcının listesine ekler. Windows’un
+  seçimi otomatik değiştirilmez. İstediğiniz uzantıları Windows’ta onaylayın.
+• Genel sayfa açılırsa Windows Ayarları → Uygulamalar → Varsayılan uygulamalar
+  bölümünden uygulama adını veya uzantıyı arayın. Windows 10’da dosya türüne göre
+  seçimi kullanın. Dönünce yenile simgesiyle güncel eşleşmeleri kontrol edin.
+• EXE’yi kalıcı bir klasöre çıkarın. Taşırsanız düğmeye yeni konumdan tekrar
+  basın. Başka bir programa dönmek için Windows’ta o programı seçin.
+
+DOSYA VE ANİMASYON
+• GLB, glTF, FBX, OBJ, STL, PLY, DAE, VRM ve ZIP dosyalarını açabilirsiniz.
+• Harici doku, BIN veya MTL dosyalarını modelle birlikte seçin. Alt klasörleri
+  korumak istiyorsanız model ve kaynaklarını aynı ZIP arşivine koyun.
+• Ayrı bir hareket dosyası için önce karakteri açın. Dosya adına tıklayın ve
+  “Animasyon ekle”yi seçin. Aynı iskeletle uyumlu klipler aktarılır; ikinci
+  dosyadaki karakter sahneye eklenmez.
+• Alt çubuktan animasyonu, oynatma hızını ve döngüyü değiştirebilirsiniz.
+
+KISAYOLLAR
+Ctrl+,          Ayarlar
+Ctrl+O / O      Model aç           Ctrl+Shift+O   Animasyon ekle
+Boşluk          Oynat / duraklat   Sol / sağ ok   Geri / ileri sar
+Ctrl+S / P      PNG kaydet         F11 / F        Tam ekran
+R               Modele odaklan     F1             Yardım ve kısayollar
+
+ÇALIŞTIRMA GEREKSİNİMLERİ
+Yayın ZIP’inin içindeki README.md hangi türün hazırlandığını belirtir.
+• .NET dahil: ayrıca .NET kurmanız gerekmez.
+• Ortak .NET: Microsoft .NET 10 Desktop Runtime x64 gerekir. Windows için
+  “.NET Desktop Runtime → x64” seçin; SDK yalnızca geliştirmek içindir.
+  https://dotnet.microsoft.com/download/dotnet/10.0
+
+Bu dağıtım dijital olarak imzalanmamıştır. İlk açılış
+birkaç saniye sürebilir. Modeller cihazda işlenir; görüntülemek için internet veya
+ayrı bir sunucu gerekmez.
+
+Görüntüleme motoru Microsoft Edge WebView2 Runtime kullanır. Bu bileşen çoğu
+Windows 10/11 bilgisayarında zaten vardır; .NET’ten ayrıdır ve ZIP’e dahil değildir.
+Eksikse uygulamanın önerdiği Microsoft sayfasından Evergreen Runtime’ı yükleyin
+ve Orbit’i yeniden açın:
+https://developer.microsoft.com/microsoft-edge/webview2/#download-section
+
+KAYNAK PAKETİ
+releases\v1.1.0                Windows ZIP’i ve SHA-256 özeti
+Kaynak\Orbit.sln               C# projesi
+Kaynak\DERLEME.txt             Kaynak koddan derleme adımları
+Kaynak\Orbit\Assets\index.html Bağımsız olarak da açılabilen özgün görüntüleyici
+Lisanslar                      Bileşen lisansları ve bildirimler
